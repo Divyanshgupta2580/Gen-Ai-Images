@@ -1,0 +1,74 @@
+
+==============================================================================
+STEP 0: RUN INFO (Environment & Pipeline Configuration)
+==============================================================================
+Timestamp               : 2026-12-11 15:17:32
+Run Mode                : INDEX-ONLY (Steps 0-6)
+Python / OS             : 3.12.15 / Darwin arm64
+Tesseract OCR Version   : 5.5.5
+Input Scanned PDF       : /Users/apple/Desktop/Gen-Ai-Images/data/cloud_ai_security_handbook.pdf
+SBERT Embedding Model   : all-MiniLM-L6-v2
+Vector Store            : ChromaDB (chroma_db/handbook_rag_chunks)
+Retrieval               : Hybrid (BM25 + Dense + RRF k=60), Top K=3
+Generator LLM           : Google Gemini (gemini-2.5-flash)
+Golden Test Set         : /Users/apple/Desktop/Gen-Ai-Images/data/golden_test_set.csv
+
+==============================================================================
+STEP 1: LOAD & EXTRACT (Image -> Text via Tesseract OCR)
+==============================================================================
+Input PDF               : cloud_ai_security_handbook.pdf
+Total Pages Processed   : 12
+Embedded PDF Text Chars : 0 (confirms image-only scanned PDF)
+Total Raw OCR Chars     : 11139
+  - Page 01 | Image 1653x2339px | OCR chars: 1154
+  - Page 02 | Image 1653x2339px | OCR chars: 1041
+  - Page 03 | Image 1653x2339px | OCR chars: 1002
+  ... (9 more pages extracted with page_number metadata)
+
+==============================================================================
+STEP 2: CLEAN (Whitespace, Header & Footer, Page Number, Duplicate Text, Text Normalization)
+==============================================================================
+1. Whitespace collapsed (lines)  : 90
+2. Headers & Footers removed     : 24
+3. Page Numbers removed from text: 12
+4. Duplicate Text lines removed  : 1
+5. Text Normalization (pages)    : 12
+Characters before -> after clean : 11139 -> 9353
+Sample Cleaned Snippet (Page 1)  : 1. Governance Scope, Ownership & Compliance Baseline 1.1 Purpose and Applicability This handbook establishes mandatory security controls for all cloud workloads, containerized micr...
+
+==============================================================================
+STEP 3: CHUNK (Semantic Chunking via SBERT Sentence Similarity)
+==============================================================================
+Total Semantic Chunks   : 25
+Avg Sentences / Chunk   : 4.80
+Avg Characters / Chunk  : 375.0
+  - p01_c01 (Page 01, 3 sents): 1. Governance Scope, Ownership & Compliance Baseline 1.1 Purpose and Applicability....
+  - p01_c02 (Page 01, 7 sents): This handbook establishes mandatory security controls for all cloud workloads, containerized microservices, an...
+  - p01_c03 (Page 01, 3 sents): 1.3 Annual Audit and Exception Process. Exceptions require written sign-off from the Chief Information Securit...
+
+==============================================================================
+STEP 4: EMBED (Sentence Transformers / SBERT: all-MiniLM-L6-v2)
+==============================================================================
+SBERT Model             : all-MiniLM-L6-v2
+Embedding Matrix Shape  : (25, 384)
+Embedding Dtype         : float32
+
+==============================================================================
+STEP 5: VECTOR STORE (ChromaDB Persistent Collection)
+==============================================================================
+ChromaDB Directory      : /Users/apple/Desktop/Gen-Ai-Images/chroma_db
+Collection Name         : handbook_rag_chunks
+Stored Vectors Count    : 25
+
+==============================================================================
+STEP 6: RETRIEVE (Hybrid Search: BM25 + Dense + Reciprocal Rank Fusion, Top K=3)
+==============================================================================
+Sample Query            : Within how many hours must a critical CVSS >= 9.0 vulnerability in production be patched, and what error code does the API gateway return for blocked AI prompts?
+  [Top 1] p05_c02 | Page 05 | RRF=0.03279 (DenseRank=1, BM25Rank=1)
+          5.2 Mandatory Remediation Timelines. Critical vulnerabilities with CVSS >= 9.0 in production environments must be patched and deployed within 24 hours...
+  [Top 2] p04_c02 | Page 04 | RRF=0.03175 (DenseRank=3, BM25Rank=3)
+          Production VPCs use default-deny egress policies enforced by Cilium eBPF network policies. Vector databases and model inference nodes reside in isolat...
+  [Top 3] p06_c01 | Page 06 | RRF=0.03041 (DenseRank=10, BM25Rank=2)
+          6. Generative Al & LLM Gateway Security 6.1 Prompt Injection and Jailbreak Filtering. All user prompts entering LLM endpoints pass through a dual-stag...
+
+[--index-only mode] Skipping Steps 7 & 8 (Gemini API calls).

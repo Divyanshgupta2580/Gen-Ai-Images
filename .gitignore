@@ -1,0 +1,13 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Generated vector database & temporary caches (rebuilt on fresh start)
+chroma_db/
+.DS_Store

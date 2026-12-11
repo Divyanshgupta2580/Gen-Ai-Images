@@ -1,0 +1,13 @@
+question_id,question,expected_page,reference_answer,should_refuse
+Q01,How long do written security exceptions approved by the CISO stay valid before expiring?,1,Security exceptions approved by the CISO expire automatically after 90 calendar days.,False
+Q02,If an alert flags compromised IAM credentials in production how quickly must the on-call engineer revoke sessions and rotate tokens?,2,Compromised IAM credentials and affected sessions must be revoked and tokens rotated within an SLA of 15 minutes.,False
+Q03,What exact encryption algorithms and rotation intervals apply to service-to-service traffic data at rest and root signing keys?,3,Internal service-to-service traffic uses mTLS 1.3 with X.509 certificates rotated every 24 hours; data at rest uses AES-256-GCM with DEKs rotated every 90 days; root signing keys in FIPS 140-3 Level 3 HSMs rotate every 365 days.,False
+Q04,What API gateway rate limits apply to unauthenticated IPs versus verified tenant tokens?,4,Unauthenticated IPs are limited to 120 requests per minute and verified tenant tokens are limited to 1500 requests per minute.,False
+Q05,Within how many hours must a critical CVSS >= 9.0 vulnerability in production be patched?,5,Critical vulnerabilities with CVSS >= 9.0 in production must be patched and deployed within 24 hours of disclosure.,False
+Q06,What HTTP status and custom error code does the AI gateway return when it blocks a prompt injection?,6,The AI gateway terminates the request and returns HTTP 403 with custom error code 403-SEC-DENY.,False
+Q07,What non-root UID and filesystem rules does the Restricted Pod Security Standard require for Kubernetes containers?,8,Containers must run as non-root with UID >= 10000 readOnlyRootFilesystem set to true and all Linux capabilities dropped.,False
+Q08,What is the maximum lease duration for dynamic database credentials issued by HashiCorp Vault and what bulk CSV export size triggers egress DLP blocking?,9,Dynamic database credentials issued by HashiCorp Vault have a 1-hour lease duration and egress DLP blocks bulk CSV exports exceeding 50 MB.,False
+Q09,What are the mandatory RTO and RPO targets for Tier-0 and Tier-1 services?,11,Tier-0 and Tier-1 services must meet a Recovery Time Objective (RTO) of 60 minutes and a Recovery Point Objective (RPO) of 5 minutes.,False
+Q10,What is NexusCloud Engineering's annual paid time off and remote work reimbursement allowance?,0,REFUSE,True
+Q11,Which cloud provider region and monthly dollar budget cap are mandated for GPU training clusters?,0,REFUSE,True
+Q12,What minimum Python version and web framework must all backend microservices use?,0,REFUSE,True
