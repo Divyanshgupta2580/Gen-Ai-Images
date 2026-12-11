@@ -2,15 +2,15 @@
 ==============================================================================
 STEP 0: RUN INFO (Environment & Pipeline Configuration)
 ==============================================================================
-Timestamp               : 2026-12-11 15:17:32
-Run Mode                : INDEX-ONLY (Steps 0-6)
+Timestamp               : 2026-12-11 15:23:01
+Run Mode                : FRESH START (Steps 0-8)
 Python / OS             : 3.12.15 / Darwin arm64
 Tesseract OCR Version   : 5.5.5
 Input Scanned PDF       : /Users/apple/Desktop/Gen-Ai-Images/data/cloud_ai_security_handbook.pdf
 SBERT Embedding Model   : all-MiniLM-L6-v2
 Vector Store            : ChromaDB (chroma_db/handbook_rag_chunks)
 Retrieval               : Hybrid (BM25 + Dense + RRF k=60), Top K=3
-Generator LLM           : Google Gemini (gemini-2.5-flash)
+Generator LLM           : Google Gemini (gemini-3.5-flash-lite)
 Golden Test Set         : /Users/apple/Desktop/Gen-Ai-Images/data/golden_test_set.csv
 
 ==============================================================================
@@ -71,4 +71,31 @@ Sample Query            : Within how many hours must a critical CVSS >= 9.0 vuln
   [Top 3] p06_c01 | Page 06 | RRF=0.03041 (DenseRank=10, BM25Rank=2)
           6. Generative Al & LLM Gateway Security 6.1 Prompt Injection and Jailbreak Filtering. All user prompts entering LLM endpoints pass through a dual-stag...
 
-[--index-only mode] Skipping Steps 7 & 8 (Gemini API calls).
+==============================================================================
+STEP 7: GENERATE ANSWER (Gemini LLM: gemini-3.5-flash-lite | Cite Page / Refuse)
+==============================================================================
+
+[Demo Question 1] Within how many hours must a critical CVSS >= 9.0 vulnerability in production be patched, and what error code does the API gateway return for blocked AI prompts?
+Retrieved Top-3 Pages   : [5, 4, 6]
+Generated Answer        : Critical vulnerabilities with CVSS >= 9.0 in production environments must be patched and deployed within 24 hours [Page 5]. When the AI gateway detects a prompt injection or policy violation, it returns HTTP 403 with custom error code 403-SEC-DENY [Page 6].
+
+[Demo Question 2] What exact cryptographic algorithms and rotation intervals are mandated for service-to-service encryption and root signing keys?
+Retrieved Top-3 Pages   : [3, 9, 1]
+Generated Answer        : For service-to-service encryption, mutual TLS (mTLS 1.3) using X.509 certificates is mandated, with certificates rotated automatically every 24 hours [Page 3]. 
+
+For root signing keys, they must be stored inside FIPS 140-3 Level 3 HSMs and rotated every 365 days [Page 3].
+
+[Demo Question 3] What is the mandatory SLA for revoking compromised IAM credentials after an incident alert is triggered?
+Retrieved Top-3 Pages   : [2, 1, 10]
+Generated Answer        : The mandatory SLA for revoking compromised IAM credentials after a security alert is 15 minutes [Page 2].
+
+==============================================================================
+STEP 8: EVALUATION (Golden Test Set: Pipeline A Naive vs Pipeline B Required, K=3)
+==============================================================================
+Pipeline                   | Hit Rate @ 3 |      MRR | Answer Correctness | Faithfulness | Refusal Rate
+------------------------------------------------------------------------------------------------------
+A. Naive RAG baseline      |       1.0000 |   1.0000 |             0.9778 |       0.7500 |       0.0000
+B. Required pipeline       |       1.0000 |   1.0000 |             0.9778 |       1.0000 |       1.0000
+
+Saved per-question & summary evaluation results to: results.csv
+RUN COMPLETE | Status: SUCCESS | Steps 0-8 finished | Outputs saved: results.csv, terminal_output.txt

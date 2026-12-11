@@ -82,8 +82,9 @@ def _judge_answer_with_gemini(
         'Return strictly valid JSON: {"answer_correctness": <float>, "faithfulness": <float>}'
     )
 
-    for attempt in range(4):
+    for attempt in range(5):
         try:
+            time.sleep(4.3)
             resp = client.models.generate_content(
                 model=model_name,
                 contents=judge_prompt,
@@ -99,21 +100,22 @@ def _judge_answer_with_gemini(
             faith = max(0.0, min(1.0, float(parsed.get("faithfulness", 0.0))))
             return corr, faith
         except Exception:
-            if attempt == 3:
+            if attempt == 4:
                 raise
-            time.sleep(2.0 * (attempt + 1))
+            time.sleep(16.0 * (attempt + 1))
 
     return 0.0, 0.0
 
 
 def _call_with_retry(fn, *args, **kwargs):
-    for attempt in range(4):
+    for attempt in range(5):
         try:
+            time.sleep(4.3)
             return fn(*args, **kwargs)
         except Exception:
-            if attempt == 3:
+            if attempt == 4:
                 raise
-            time.sleep(2.0 * (attempt + 1))
+            time.sleep(16.0 * (attempt + 1))
 
 
 def evaluate_pipelines(

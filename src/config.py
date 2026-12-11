@@ -28,7 +28,7 @@ MAX_CHUNK_SENTENCES = 8
 
 # Gemini LLM settings
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 
 REFUSAL_MESSAGE = (
     "I cannot answer this question because the provided document does not contain "

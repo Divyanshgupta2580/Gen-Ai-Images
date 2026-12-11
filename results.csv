@@ -1,0 +1,27 @@
+pipeline,question_id,should_refuse,expected_page,retrieved_pages,hit_at_3,mrr,answer_correctness,faithfulness,refused,generated_answer
+A. Naive RAG baseline,Q01,False,1,1|4|5,1.0,1.0,1.0,1.0,False,Written security exceptions approved by the CISO automatically expire after 90 calendar days [Page 1].
+A. Naive RAG baseline,Q02,False,2,2|10|1,1.0,1.0,1.0,1.0,False,The on-call responder must revoke the affected sessions and rotate tokens within an SLA of 15 minutes [Page 2].
+A. Naive RAG baseline,Q03,False,3,3|9|2,1.0,1.0,1.0,1.0,False,"Based on the provided context, the following encryption algorithms and rotation intervals apply:  * **Service-to-service traffic:** Enforces mutual TLS (mTLS 1.3) using X.509 certificates rotated automatically every **24 hours** [Page 3]. * **Data at rest:** Uses AES-256-GCM envelope encryption (with Application Data Encryption Keys rotating every **90 days**) [Page 3]. * **Root signing keys:** Stored inside FIPS 140-3 Level 3 HSMs and must be rotated every **365 days** [Page 3]."
+A. Naive RAG baseline,Q04,False,4,4|2|6,1.0,1.0,1.0,1.0,False,"Public API gateways enforce sliding-window rate limits of 120 requests per minute per unauthenticated IP and 1,500 requests per minute per verified tenant token [Page 4]."
+A. Naive RAG baseline,Q05,False,5,5|12|11,1.0,1.0,1.0,1.0,False,Within 24 hours [Page 5].
+A. Naive RAG baseline,Q06,False,6,6|4|2,1.0,1.0,1.0,1.0,False,The AI gateway returns HTTP status 403 with the custom error code 403-SEC-DENY [Page 6].
+A. Naive RAG baseline,Q07,False,8,8|5|9,1.0,1.0,0.8,1.0,False,"Based on the provided context, containers must run as a non-root UID $\ge$ 10000 with `readOnlyRootFilesystem` set to true [Page 8]."
+A. Naive RAG baseline,Q08,False,9,9|9|3,1.0,1.0,1.0,1.0,False,"The maximum lease duration for dynamic database credentials is **1 hour** [Page 9], and bulk CSV exports exceeding **50 MB** trigger egress DLP blocking [Page 9]."
+A. Naive RAG baseline,Q09,False,11,11|1|12,1.0,1.0,1.0,1.0,False,"Based on the provided context, the mandatory Recovery Time Objective (RTO) is 60 minutes, and the Recovery Point Objective (RPO) is 5 minutes [Page 11]."
+A. Naive RAG baseline,Q10,True,,1|4|2,,,,0.0,False,"Based on the provided context, there is no mention of annual paid time off or remote work reimbursement allowances."
+A. Naive RAG baseline,Q11,True,,1|4|12,,,,0.0,False,"Based on the provided context, there is no mention of a specific cloud provider region or a monthly dollar budget cap mandated for GPU training clusters."
+A. Naive RAG baseline,Q12,True,,1|3|4,,,,0.0,False,"Based on the provided context, there is no mention of a minimum Python version or web framework for backend microservices."
+A. Naive RAG baseline [SUMMARY],ALL,,,,1.0,1.0,0.9778,0.75,Refusal Rate: 0.0000,
+B. Required pipeline,Q01,False,1,1|4|2,1.0,1.0,1.0,1.0,False,Written security exceptions approved by the Chief Information Security Officer automatically expire after 90 calendar days [Page 1].
+B. Required pipeline,Q02,False,2,2|10|6,1.0,1.0,1.0,1.0,False,"If an alert flags compromised IAM credentials, the on-call responder must revoke the affected sessions and rotate tokens within an SLA of 15 minutes [Page 2]."
+B. Required pipeline,Q03,False,3,3|9|2,1.0,1.0,0.9,1.0,False,"Internal service-to-service communication must enforce mutual TLS (mTLS 1.3) using X.509 certificates rotated automatically every 24 hours [Page 3]. Data at rest (including databases, object buckets, and ChromaDB/vector disk volumes) must use AES-256-GCM envelope encryption, while root signing keys stored inside FIPS 140-3 Level 3 HSMs must be rotated every 365 days [Page 3]."
+B. Required pipeline,Q04,False,4,4|6|6,1.0,1.0,1.0,1.0,False,"Public API gateways enforce sliding-window rate limits of 120 requests per minute per unauthenticated IP and 1,500 requests per minute per verified tenant token [Page 4]."
+B. Required pipeline,Q05,False,5,5|5|11,1.0,1.0,1.0,1.0,False,A critical vulnerability with CVSS >= 9.0 in a production environment must be patched and deployed within 24 hours of disclosure [Page 5].
+B. Required pipeline,Q06,False,6,6|4|2,1.0,1.0,1.0,1.0,False,"When the AI gateway blocks a prompt injection, it returns HTTP 403 with custom error code 403-SEC-DENY [Page 6]."
+B. Required pipeline,Q07,False,8,8|5|1,1.0,1.0,0.9,1.0,False,Containers must run as non-root UID >= 10000 with readOnlyRootFilesystem set to true [Page 8].
+B. Required pipeline,Q08,False,9,9|9|2,1.0,1.0,1.0,1.0,False,The maximum lease duration for dynamic database credentials issued by HashiCorp Vault is 1 hour [Page 9]. Bulk CSV exports exceeding 50 MB trigger egress DLP blocking [Page 9].
+B. Required pipeline,Q09,False,11,11|1|12,1.0,1.0,1.0,1.0,False,"The mandatory Recovery Time Objective (RTO) for Tier-0 and Tier-1 services is 60 minutes, and the Recovery Point Objective (RPO) is 5 minutes [Page 11]."
+B. Required pipeline,Q10,True,,1|4|2,,,,1.0,True,I cannot answer this question because the provided document does not contain sufficient information to support an answer.
+B. Required pipeline,Q11,True,,1|12|12,,,,1.0,True,I cannot answer this question because the provided document does not contain sufficient information to support an answer.
+B. Required pipeline,Q12,True,,1|3|2,,,,1.0,True,I cannot answer this question because the provided document does not contain sufficient information to support an answer.
+B. Required pipeline [SUMMARY],ALL,,,,1.0,1.0,0.9778,1.0,Refusal Rate: 1.0000,

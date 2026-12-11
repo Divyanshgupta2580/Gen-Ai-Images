@@ -18,7 +18,7 @@ An end-to-end Retrieval-Augmented Generation (RAG) assistant over a **12-page im
 
 ### Query Time (Every Question)
 6. **Retrieve: Hybrid Search RAG (`src/step6_retrieve.py`)**: BM25 keyword search (`rank-bm25`) + ChromaDB dense search merged with **Reciprocal Rank Fusion (RRF)**, returning **Top K = 3** chunks.
-7. **Generate Answer (`src/step7_generate.py`)**: Google Gemini API (`gemini-2.5-flash`) instructed to:
+7. **Generate Answer (`src/step7_generate.py`)**: Google Gemini API (`gemini-3.5-flash-lite`) instructed to:
    - Answer **only** from retrieved context
    - Cite exact page numbers (`[Page X]`)
    - Refuse explicitly when the answer is not in the document
